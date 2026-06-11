@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploración Espacial - Escena 3D Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            background: #000;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+        }
+        #ui-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 10, 30, 0.85);
+            border: 1px solid rgba(100, 180, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            color: #e0f0ff;
+            min-width: 260px;
+            backdrop-filter: blur(10px);
+        }
+        #ui-panel h2 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #7dc8ff;
+            border-bottom: 1px solid rgba(100, 180, 255, 0.2);
+            padding-bottom: 8px;
+        }
+        .control-group {
+            margin-bottom: 12px;
+        }
+        .control-group label {
+            display: block;
+            font-size: 12px;
+            color: #90bcd8;
+            margin-bottom: 4px;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            accent-color: #4da8da;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: rgba(77, 168, 218, 0.2);
+            border: 1px solid rgba(77, 168, 218, 0.5);
+            color: #7dc8ff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: rgba(77, 168, 218, 0.4);
+            border-color: #7dc8ff;
+        }
+        #info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 10, 30, 0.75);
+            border: 1px solid rgba(100, 180, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #90bcd8;
+            font-size: 12px;
+        }
+        #info-panel kbd {
+            background: rgba(77, 168, 218, 0.3);
+            border: 1px solid rgba(77, 168, 218, 0.5);
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-panel">
+        <h2>🚀 Control de Misión</h2>
+        <div class="control-group">
+            <label>Velocidad de órbita</label>
+            <input type="range" id="orbit-speed" min="0" max="200" value="100">
+        </div>
+        <div class="control-group">
+            <label>Intensidad solar</label>
+            <input type="range" id="sun-intensity" min="10" max="300" value="100">
+        </div>
+        <div class="control-group">
+            <label>Velocidad del rover</label>
+            <input type="range" id="rover-speed" min="0" max="200" value="100">
+        </div>
+        <button class="btn" id="btn-toggle-panels">☀️ Toggle paneles solares</button>
+        <button class="btn" id="btn-launch">🚀 Lanzar nave</button>
+        <button class="btn" id="btn-reset">🔄 Reiniciar escena</button>
+    </div>
+
+    <div id="info-panel">
+        <strong>Controles:</strong><br>
+        <kbd>Click + Arrastrar</kbd> Rotar cámara &nbsp;
+        <kbd>Scroll</kbd> Zoom &nbsp;
+        <kbd>Click derecho</kbd> Paneo<br>
+        <kbd>W/A/S/D</kbd> Mover rover &nbsp;
+        <kbd>Espacio</kbd> Lanzar nave &nbsp;
+        <kbd>P</kbd> Toggle paneles
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
